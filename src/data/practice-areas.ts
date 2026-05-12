@@ -19,7 +19,7 @@ export const practiceAreas: PracticeArea[] = [
       'Sentencing mitigation and expert evidence',
       'Contingent destruction order applications',
     ],
-    image: 'https://images.unsplash.com/photo-1613946278311-8036153d0189?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1613946278311-8036153d0189.webp',
   },
   {
     name: 'XL Bully & Banned Breed Cases',
@@ -33,7 +33,7 @@ export const practiceAreas: PracticeArea[] = [
       'Defence against wrongful breed identification',
       'Appeals against refused exemptions',
     ],
-    image: 'https://images.unsplash.com/photo-1623350877818-ed29e15d4b74?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1623350877818-ed29e15d4b74.webp',
   },
   {
     name: 'Dog Destruction Order Appeals',
@@ -47,7 +47,7 @@ export const practiceAreas: PracticeArea[] = [
       'Evidence gathering and witness statements',
       'Crown Court appeals',
     ],
-    image: 'https://images.unsplash.com/photo-1684598467573-a3ff7b9587bb?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1684598467573-a3ff7b9587bb.webp',
   },
   {
     name: 'Animal Cruelty Defence & Prosecution',
@@ -61,7 +61,7 @@ export const practiceAreas: PracticeArea[] = [
       'Veterinary evidence and expert witnesses',
       'Sentencing (up to 5 years since 2021 Act)',
     ],
-    image: 'https://images.unsplash.com/photo-1536862413209-7f2485199af6?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1536862413209-7f2485199af6.webp',
   },
   {
     name: 'Livestock Worrying & Rural Crime',
@@ -75,7 +75,7 @@ export const practiceAreas: PracticeArea[] = [
       'Insurance claims and civil liability',
       'Rural crime and countryside access rights',
     ],
-    image: 'https://images.unsplash.com/photo-1588063401630-7d07ca50b4d8?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1588063401630-7d07ca50b4d8.webp',
   },
   {
     name: 'Animal Seizure & Kennelling',
@@ -89,7 +89,7 @@ export const practiceAreas: PracticeArea[] = [
       'Judicial review of seizure decisions',
       'Compensation for wrongful seizure',
     ],
-    image: 'https://images.unsplash.com/photo-1764377847000-46d0da2b91f2?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1764377847000-46d0da2b91f2.webp',
   },
   {
     name: 'Regulatory & Licensing',
@@ -103,7 +103,7 @@ export const practiceAreas: PracticeArea[] = [
       'Local authority enforcement action',
       'Animal Activities Licensing (2018 Regulations)',
     ],
-    image: 'https://images.unsplash.com/photo-1770836037793-95bdbf190f71?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1770836037793-95bdbf190f71.webp',
   },
   {
     name: 'Animal Rights & Protest Law',
@@ -117,6 +117,6 @@ export const practiceAreas: PracticeArea[] = [
       'Freedom of expression and assembly rights',
       'Police conduct and complaint procedures',
     ],
-    image: 'https://images.unsplash.com/photo-1764592620951-316407a80f42?w=600&h=400&fit=crop&auto=format&fm=webp&q=75',
+    image: '/images/unsplash/1764592620951-316407a80f42.webp',
   },
 ];

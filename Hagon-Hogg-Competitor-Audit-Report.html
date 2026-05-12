@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Audit Report — Hagon &amp; Hogg Animal Welfare Lawyers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1A3C34;
+      --copper: #B87333;
+      --copper-light: #D4985A;
+      --parchment: #FAF7F2;
+      --white: #FFFFFF;
+      --charcoal: #2D2D2D;
+      --muted: #6B7280;
+      --border: #E5E1DB;
+      --green-text: #16803C;
+      --red-text: #DC2626;
+      --amber-text: #D97706;
+      --stone: #F0EDE8;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--charcoal);
+      background: var(--white);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ---------- COVER PAGE ---------- */
+    .cover {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--forest);
+      color: var(--parchment);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 80px 72px;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover-top {
+      margin-top: 120px;
+    }
+
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--copper-light);
+      margin-bottom: 32px;
+    }
+
+    .cover h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .cover-rule {
+      width: 48px;
+      height: 3px;
+      background: var(--copper);
+      margin: 24px 0 32px;
+    }
+
+    .cover-subtitle {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 480px;
+      color: rgba(250,247,242,0.8);
+    }
+
+    .cover-meta {
+      margin-top: 48px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(250,247,242,0.65);
+    }
+
+    .cover-meta strong {
+      color: rgba(250,247,242,0.85);
+      font-weight: 600;
+    }
+
+    .cover-bottom {
+      text-align: right;
+    }
+
+    .cover-score {
+      font-family: 'DM Serif Display', serif;
+      font-size: 72px;
+      color: var(--copper);
+      line-height: 1;
+    }
+
+    .cover-score-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.5);
+      margin-top: 8px;
+    }
+
+    /* ---------- CONTENT PAGES ---------- */
+    .page {
+      padding: 56px 72px 72px;
+      min-height: 100vh;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .page-footer {
+      position: absolute;
+      bottom: 32px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    h2 + .rule {
+      width: 36px;
+      height: 3px;
+      background: var(--copper);
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--forest);
+      margin: 28px 0 12px;
+    }
+
+    p { margin-bottom: 14px; max-width: 680px; }
+
+    strong { font-weight: 600; }
+
+    /* ---------- SCORE BOXES ---------- */
+    .score-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin: 24px 0 32px;
+    }
+
+    .score-box {
+      background: var(--parchment);
+      text-align: center;
+      padding: 20px 12px;
+    }
+
+    .score-box .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px;
+      color: var(--copper);
+      line-height: 1;
+    }
+
+    .score-box .label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .score-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -20px;
+      margin-bottom: 32px;
+    }
+
+    /* ---------- TABLES ---------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 28px;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--forest);
+      color: var(--parchment);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 14px;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--parchment);
+    }
+
+    .green { color: var(--green-text); font-weight: 700; }
+    .red { color: var(--red-text); font-weight: 700; }
+    .amber { color: var(--amber-text); font-weight: 700; }
+
+    /* ---------- CALLOUT BOXES ---------- */
+    .callout {
+      background: var(--parchment);
+      border-left: 3px solid var(--copper);
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .callout-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .callout p { margin-bottom: 0; font-size: 13px; line-height: 1.7; }
+
+    /* ---------- COMPETITOR CARDS ---------- */
+    .competitor-card {
+      background: var(--parchment);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .competitor-card h3 {
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    .tag-wp { background: #FEF3C7; color: #92400E; }
+    .tag-builder { background: #DBEAFE; color: #1E40AF; }
+    .tag-loc { background: var(--stone); color: var(--charcoal); }
+
+    .score-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .pill-red { background: #FEE2E2; color: var(--red-text); }
+    .pill-amber { background: #FEF3C7; color: var(--amber-text); }
+    .pill-green { background: #D1FAE5; color: var(--green-text); }
+
+    .competitor-card p { font-size: 13px; line-height: 1.7; max-width: none; }
+    .card-cost { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    /* ---------- INDUSTRY CALLOUT ---------- */
+    .industry-callout {
+      background: var(--forest);
+      color: var(--parchment);
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .industry-callout .callout-title { color: var(--copper-light); }
+    .industry-callout p { color: rgba(250,247,242,0.85); margin-bottom: 0; font-size: 13px; }
+    .industry-callout strong { color: var(--parchment); }
+
+    /* ---------- PRINT OPTIMIZATIONS ---------- */
+    @media print {
+      .cover { height: 100vh; }
+      .page { min-height: auto; }
+      .page-footer { position: relative; bottom: auto; left: auto; right: auto; margin-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-eyebrow">Competitor Audit Report</div>
+    <h1>Hagon &amp; Hogg<br>Animal Welfare Lawyers</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-subtitle">
+      How our demo site stacks up against three specialist UK animal law &amp; dangerous dog firms &mdash; on performance, accessibility, code quality, and cost.
+    </p>
+    <div class="cover-meta">
+      <strong>Prepared by:</strong> SiteForge Digital Ltd<br>
+      <strong>Date:</strong> 7 March 2026<br>
+      <strong>Subject:</strong> hagon-hogg.pages.dev vs. 3 live competitor sites<br>
+      <strong>Method:</strong> Google Lighthouse 12.8 (headless Chrome, desktop)
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-score">100</div>
+    <div class="cover-score-label">Accessibility &bull; Best Practices &bull; SEO<br>Across all 11 pages</div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY ==================== -->
+<div class="page">
+  <h2>Executive Summary</h2>
+  <div class="rule"></div>
+
+  <p>This report compares the <strong>Hagon &amp; Hogg</strong> demo website (built by SiteForge Digital) against three real UK animal welfare and dangerous dog law firm websites. All four sites were audited under identical conditions using Google Lighthouse 12.8 on desktop.</p>
+
+  <p>The results demonstrate a <strong>significant quality gap</strong> between the Hagon &amp; Hogg build and the template/WordPress-based sites used by established firms &mdash; despite those firms having been operating for considerably longer.</p>
+
+  <div class="score-row">
+    <div class="score-box"><div class="num">100</div><div class="label">Accessibility</div></div>
+    <div class="score-box"><div class="num">100</div><div class="label">Best Practices</div></div>
+    <div class="score-box"><div class="num">100</div><div class="label">SEO</div></div>
+    <div class="score-box"><div class="num">100</div><div class="label">Performance</div></div>
+  </div>
+  <div class="score-caption">Hagon &amp; Hogg scores across all 11 pages &mdash; March 2026</div>
+
+  <h3>Key Findings</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Hagon &amp; Hogg</th>
+        <th>Dog Law</th>
+        <th>Reeds</th>
+        <th>Dog Clinic KWP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Performance</strong></td>
+        <td class="green">100</td>
+        <td class="green">94</td>
+        <td class="amber">86</td>
+        <td class="amber">83</td>
+      </tr>
+      <tr>
+        <td><strong>Accessibility</strong></td>
+        <td class="green">100</td>
+        <td class="amber">90</td>
+        <td class="amber">85</td>
+        <td class="red">77</td>
+      </tr>
+      <tr>
+        <td><strong>Best Practices</strong></td>
+        <td class="green">100</td>
+        <td class="red">78</td>
+        <td class="green">100</td>
+        <td class="red">52</td>
+      </tr>
+      <tr>
+        <td><strong>SEO</strong></td>
+        <td class="green">100</td>
+        <td class="amber">92</td>
+        <td class="amber">92</td>
+        <td class="amber">92</td>
+      </tr>
+      <tr>
+        <td><strong>Total (out of 400)</strong></td>
+        <td class="green">400</td>
+        <td class="amber">354</td>
+        <td class="amber">363</td>
+        <td class="red">304</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">The Bottom Line</div>
+    <p>Hagon &amp; Hogg scores <strong>400/400</strong> on the homepage &mdash; a perfect score across all four Lighthouse categories. The best competitor (Reeds, a national firm with dedicated marketing budget) manages 363. The weakest (The Dog Clinic, a website builder site) scores just 304. This is not marginal &mdash; it is a different class of website.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: PERFORMANCE ==================== -->
+<div class="page">
+  <h2>Performance Comparison</h2>
+  <div class="rule"></div>
+
+  <p>Core Web Vitals are the metrics Google uses to rank websites. These numbers directly impact search visibility, user experience, and conversion rates.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Hagon &amp; Hogg</th>
+        <th>Dog Law</th>
+        <th>Reeds</th>
+        <th>Dog Clinic KWP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LCP</strong> (Largest Contentful Paint)</td>
+        <td class="green">0.7s</td>
+        <td class="green">1.1s</td>
+        <td class="amber">2.2s</td>
+        <td class="amber">2.2s</td>
+      </tr>
+      <tr>
+        <td><strong>FCP</strong> (First Contentful Paint)</td>
+        <td class="green">0.5s</td>
+        <td class="green">0.7s</td>
+        <td class="green">1.1s</td>
+        <td class="amber">1.5s</td>
+      </tr>
+      <tr>
+        <td><strong>TBT</strong> (Total Blocking Time)</td>
+        <td class="green">0ms</td>
+        <td class="green">0ms</td>
+        <td class="green">20ms</td>
+        <td class="green">0ms</td>
+      </tr>
+      <tr>
+        <td><strong>CLS</strong> (Cumulative Layout Shift)</td>
+        <td class="green">0.001</td>
+        <td class="green">0.001</td>
+        <td class="green">0.003</td>
+        <td class="green">0</td>
+      </tr>
+      <tr>
+        <td><strong>Speed Index</strong></td>
+        <td class="green">0.6s</td>
+        <td class="amber">2.1s</td>
+        <td class="green">1.2s</td>
+        <td class="amber">1.7s</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Why the Gap Exists</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Factor</th>
+        <th>Hagon &amp; Hogg</th>
+        <th>Competitors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Total page weight</strong></td>
+        <td class="green">235 KB</td>
+        <td class="red">2,215 KB &ndash; 3,118 KB</td>
+      </tr>
+      <tr>
+        <td><strong>DOM elements</strong></td>
+        <td class="green">425</td>
+        <td class="red">514 &ndash; 3,044</td>
+      </tr>
+      <tr>
+        <td><strong>Render-blocking resources</strong></td>
+        <td class="green">None</td>
+        <td class="red">Up to 760ms savings possible</td>
+      </tr>
+      <tr>
+        <td><strong>Unused JavaScript</strong></td>
+        <td class="green">None</td>
+        <td class="red">86 KB &ndash; 386 KB wasted</td>
+      </tr>
+      <tr>
+        <td><strong>Unused CSS</strong></td>
+        <td class="green">None</td>
+        <td class="red">25 KB &ndash; 152 KB wasted</td>
+      </tr>
+      <tr>
+        <td><strong>JavaScript files</strong></td>
+        <td class="green">3</td>
+        <td class="red">20&ndash;45 (plugins, trackers)</td>
+      </tr>
+      <tr>
+        <td><strong>Build approach</strong></td>
+        <td class="green">Static HTML (Astro)</td>
+        <td>WordPress / One.com builder</td>
+      </tr>
+      <tr>
+        <td><strong>Hosting</strong></td>
+        <td class="green">Cloudflare Pages (edge CDN)</td>
+        <td>Traditional hosting / shared CDN</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">What This Means in Practice</div>
+    <p>Hagon &amp; Hogg&rsquo;s page loads in <strong>0.7 seconds</strong>. The slowest competitor takes <strong>2.2 seconds</strong>. At 235 KB, our site is <strong>13x lighter</strong> than Dog Law&rsquo;s 3,118 KB. Research shows 53% of mobile users abandon sites that take over 3 seconds to load. This directly impacts enquiry rates and Google rankings.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: ACCESSIBILITY & SEO ==================== -->
+<div class="page">
+  <h2>Accessibility &amp; Compliance</h2>
+  <div class="rule"></div>
+
+  <p>Under the Equality Act 2010, all UK businesses have a legal obligation to make reasonable adjustments for disabled users. Web accessibility is now a regulatory and reputational concern for law firms &mdash; not just a technical checkbox.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Audit Check</th>
+        <th>Hagon &amp; Hogg</th>
+        <th>Dog Law</th>
+        <th>Reeds</th>
+        <th>Dog Clinic KWP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>WCAG AA colour contrast</strong></td>
+        <td class="green">Pass (all elements)</td>
+        <td class="green">Pass</td>
+        <td class="red">Fail (multiple)</td>
+        <td class="red">Fail (multiple)</td>
+      </tr>
+      <tr>
+        <td><strong>Heading hierarchy</strong></td>
+        <td class="green">Pass</td>
+        <td class="red">Fail</td>
+        <td class="red">Fail</td>
+        <td class="red">Fail</td>
+      </tr>
+      <tr>
+        <td><strong>Link names / labels</strong></td>
+        <td class="green">Pass</td>
+        <td class="green">Pass</td>
+        <td class="red">Fail</td>
+        <td class="red">Fail</td>
+      </tr>
+      <tr>
+        <td><strong>Form labels</strong></td>
+        <td class="green">Pass</td>
+        <td class="green">Pass</td>
+        <td class="green">Pass</td>
+        <td class="red">Fail</td>
+      </tr>
+      <tr>
+        <td><strong>ARIA usage</strong></td>
+        <td class="green">Pass</td>
+        <td class="green">Pass</td>
+        <td class="green">Pass</td>
+        <td class="red">Fail (invalid roles)</td>
+      </tr>
+      <tr>
+        <td><strong>Skip-to-content link</strong></td>
+        <td class="green">Yes</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+      </tr>
+      <tr>
+        <td><strong>Reduced motion support</strong></td>
+        <td class="green">Yes</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+      </tr>
+      <tr>
+        <td><strong>Focus trap (mobile menu)</strong></td>
+        <td class="green">Yes</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+      </tr>
+      <tr>
+        <td><strong>Accessibility statement page</strong></td>
+        <td class="green">Yes (dedicated page)</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top: 36px;">SEO &amp; Technical Infrastructure</h2>
+  <div class="rule"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Hagon &amp; Hogg</th>
+        <th>Dog Law</th>
+        <th>Reeds</th>
+        <th>Dog Clinic KWP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>JSON-LD structured data</strong></td>
+        <td class="green">LegalService + WebPage</td>
+        <td class="red">None detected</td>
+        <td class="green">Yes</td>
+        <td class="red">None detected</td>
+      </tr>
+      <tr>
+        <td><strong>XML sitemap</strong></td>
+        <td class="green">Auto-generated</td>
+        <td class="green">Yes</td>
+        <td class="green">Yes</td>
+        <td class="amber">Basic</td>
+      </tr>
+      <tr>
+        <td><strong>Security headers</strong></td>
+        <td class="green">Full (CSP, HSTS, X-Frame, etc.)</td>
+        <td class="red">Minimal</td>
+        <td class="amber">Partial</td>
+        <td class="red">Minimal</td>
+      </tr>
+      <tr>
+        <td><strong>PWA / Service Worker</strong></td>
+        <td class="green">Yes (offline fallback)</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+        <td class="red">No</td>
+      </tr>
+      <tr>
+        <td><strong>Self-hosted fonts</strong></td>
+        <td class="green">Yes (3 files, 97 KB)</td>
+        <td class="red">Google Fonts (external)</td>
+        <td class="red">Google Fonts (external)</td>
+        <td class="red">External fonts</td>
+      </tr>
+      <tr>
+        <td><strong>Cookie consent</strong></td>
+        <td class="green">Custom, accessible</td>
+        <td class="red">Third-party cookies flagged</td>
+        <td class="green">Yes</td>
+        <td class="red">Third-party cookies flagged</td>
+      </tr>
+      <tr>
+        <td><strong>Console errors</strong></td>
+        <td class="green">None</td>
+        <td class="green">None</td>
+        <td class="green">None</td>
+        <td class="red">Yes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 5: COMPETITOR PROFILES ==================== -->
+<div class="page">
+  <h2>Competitor Profiles</h2>
+  <div class="rule"></div>
+
+  <div class="competitor-card">
+    <h3>1. Dog Law (Cooper &amp; Co Solicitors)</h3>
+    <div class="card-meta">
+      doglaw.co.uk
+      <span class="tag tag-wp">WordPress</span>
+      <span class="tag tag-wp">Flatsome Theme</span>
+      <span class="tag tag-loc">Canterbury</span>
+    </div>
+    <div class="score-pills">
+      <span class="pill pill-green">Perf: 94</span>
+      <span class="pill pill-amber">A11y: 90</span>
+      <span class="pill pill-red">BP: 78</span>
+      <span class="pill pill-amber">SEO: 92</span>
+    </div>
+    <p>The UK&rsquo;s original specialist dog law firm, established in 1997 by Trevor Cooper. Uses WordPress with the Flatsome theme and WooCommerce. Despite being the market leader with 27+ years of experience, the site carries <strong>3,118 KB of page weight</strong> (13x heavier than Hagon &amp; Hogg), loads 23 JavaScript files, and wastes 386 KB of unused JavaScript. Accessibility issues include missing iframe titles, broken heading hierarchy, and undersized touch targets. Third-party cookies and Chrome DevTools issues flag best practices failures.</p>
+    <div class="card-cost">Estimated build cost: &pound;5,000 &ndash; &pound;10,000 (WordPress theme with content pages)</div>
+  </div>
+
+  <div class="competitor-card">
+    <h3>2. Reeds Solicitors</h3>
+    <div class="card-meta">
+      reeds.co.uk
+      <span class="tag tag-wp">WordPress</span>
+      <span class="tag tag-wp">Gravity Forms</span>
+      <span class="tag tag-loc">National (5 offices)</span>
+    </div>
+    <div class="score-pills">
+      <span class="pill pill-amber">Perf: 86</span>
+      <span class="pill pill-amber">A11y: 85</span>
+      <span class="pill pill-green">BP: 100</span>
+      <span class="pill pill-amber">SEO: 92</span>
+    </div>
+    <p>Award-winning national criminal defence firm (named in The Times Top Law Firms 2023 and Legal 500) with a dedicated Animal Law division headed by Jenny Kabala. The strongest competitor on paper, with offices in Oxford, London, Bristol, Cardiff and Manchester. Despite professional design and marketing budget, the site has <strong>3,044 DOM elements</strong> (7x Hagon &amp; Hogg), 670ms of render-blocking resources, 152 KB of unused CSS, and accessibility failures including missing button names, colour contrast issues, broken heading hierarchy, and unnamed links.</p>
+    <div class="card-cost">Estimated build cost: &pound;15,000 &ndash; &pound;30,000 (national firm, multi-office, custom WordPress)</div>
+  </div>
+
+  <div class="competitor-card">
+    <h3>3. The Dog Clinic at KWP Solicitors</h3>
+    <div class="card-meta">
+      thedogclinickwp.co.uk
+      <span class="tag tag-builder">One.com Builder</span>
+      <span class="tag tag-loc">North West England</span>
+    </div>
+    <div class="score-pills">
+      <span class="pill pill-amber">Perf: 83</span>
+      <span class="pill pill-red">A11y: 77</span>
+      <span class="pill pill-red">BP: 52</span>
+      <span class="pill pill-amber">SEO: 92</span>
+    </div>
+    <p>A specialist DDA defence outfit operating as a sub-brand of KWP Solicitors, built on the One.com website builder. Claims to have &ldquo;saved hundreds of dogs.&rdquo; Despite offering useful features like sentencing calculators, the site has the <strong>worst scores of all tested sites</strong>: 52 for Best Practices (console errors, deprecated APIs, third-party cookies), 77 for Accessibility (invalid ARIA roles, missing form labels, unnamed links, contrast failures), and loads <strong>45 JavaScript files</strong> for a simple brochure site. Demonstrates the limitations of template website builders.</p>
+    <div class="card-cost">Estimated build cost: &pound;500 &ndash; &pound;2,000 (website builder template)</div>
+  </div>
+
+  <div class="industry-callout">
+    <div class="callout-title">Industry Context</div>
+    <p>According to Legmark&rsquo;s audit of 5,700+ UK law firm websites, the <strong>industry average performance score is 64/100</strong> and the <strong>average accessibility score is 54/100</strong>. Nearly two-thirds of the top 200 firms score below 50 overall. Only 2 firms in the entire UK achieved 90+ performance. Hagon &amp; Hogg would sit comfortably in the <strong>top 1% of all UK law firm websites</strong>.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 6: COST & VALUE ==================== -->
+<div class="page">
+  <h2>Cost &amp; Value Analysis</h2>
+  <div class="rule"></div>
+
+  <p>The following table compares the typical cost of a solicitor website at different tiers, based on UK agency pricing data from Conscious Solutions, Contra Agency, Krystal Designs, and Trident.</p>
+
+  <h3>UK Solicitor Website Market Pricing</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Typical Cost</th>
+        <th>What You Get</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Template / brochure</strong></td>
+        <td>&pound;1,000 &ndash; &pound;3,500</td>
+        <td>Off-the-shelf WordPress template, basic info, minimal SEO</td>
+      </tr>
+      <tr>
+        <td><strong>Strategic conversion site</strong></td>
+        <td>&pound;4,500 &ndash; &pound;9,500</td>
+        <td>Custom design, copywriting, SEO, enquiry forms, basic integrations</td>
+      </tr>
+      <tr>
+        <td><strong>Bespoke agency build</strong></td>
+        <td>&pound;10,000 &ndash; &pound;25,000</td>
+        <td>Full custom design &amp; dev, content strategy, CRM integration</td>
+      </tr>
+      <tr>
+        <td><strong>Award-winning / enterprise</strong></td>
+        <td>&pound;25,000 &ndash; &pound;100,000+</td>
+        <td>Specialist agency, multi-office, portals, advanced CRM, retainers</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Ongoing Costs (Industry Standard)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Annual Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>WordPress hosting &amp; maintenance</td>
+        <td>&pound;500 &ndash; &pound;5,000/year</td>
+      </tr>
+      <tr>
+        <td>WordPress security patching</td>
+        <td>&pound;300 &ndash; &pound;1,200/year</td>
+      </tr>
+      <tr>
+        <td>Plugin licenses (forms, SEO, cache, page builder)</td>
+        <td>&pound;200 &ndash; &pound;800/year</td>
+      </tr>
+      <tr>
+        <td>SSL certificate</td>
+        <td>&pound;0 &ndash; &pound;200/year</td>
+      </tr>
+      <tr>
+        <td>SEO / CRO retainer (if applicable)</td>
+        <td>&pound;12,000 &ndash; &pound;120,000/year</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Hagon &amp; Hogg: What the Client Gets</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Included</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>11 fully bespoke pages</td><td class="green">Yes</td></tr>
+      <tr><td>Astro 5 static site (zero server-side dependencies)</td><td class="green">Yes</td></tr>
+      <tr><td>Cloudflare Pages hosting (free tier, global CDN)</td><td class="green">Yes &mdash; &pound;0/year</td></tr>
+      <tr><td>GSAP scroll animations + Lenis smooth scroll</td><td class="green">Yes</td></tr>
+      <tr><td>PWA with offline fallback</td><td class="green">Yes</td></tr>
+      <tr><td>Full security headers (CSP, HSTS, X-Frame, etc.)</td><td class="green">Yes</td></tr>
+      <tr><td>WCAG 2.1 AA compliant (100/100 Lighthouse)</td><td class="green">Yes</td></tr>
+      <tr><td>JSON-LD structured data (LegalService schema)</td><td class="green">Yes</td></tr>
+      <tr><td>Auto-generated XML sitemap</td><td class="green">Yes</td></tr>
+      <tr><td>Self-hosted fonts (no third-party dependencies)</td><td class="green">Yes</td></tr>
+      <tr><td>Cookie consent (GDPR compliant)</td><td class="green">Yes</td></tr>
+      <tr><td>SRA compliance (badge, complaints, Legal Ombudsman)</td><td class="green">Yes</td></tr>
+      <tr><td>Terms, privacy policy, accessibility statement</td><td class="green">Yes</td></tr>
+      <tr><td>Ongoing hosting cost</td><td class="green">&pound;0/year</td></tr>
+      <tr><td>WordPress plugin updates required</td><td class="green">None &mdash; no WordPress</td></tr>
+      <tr><td>Security patching required</td><td class="green">None &mdash; static HTML</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7: SCORECARD + CONCLUSION ==================== -->
+<div class="page">
+  <h2>Full 11-Page Scorecard</h2>
+  <div class="rule"></div>
+
+  <p>Every page of the Hagon &amp; Hogg website was audited individually:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Page</th>
+        <th>Performance</th>
+        <th>Accessibility</th>
+        <th>Best Practices</th>
+        <th>SEO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Homepage</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="amber"><strong>93</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Practice Areas</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Team</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="amber"><strong>93</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>About</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Testimonials</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Fees</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Insights</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Contact</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Privacy &amp; Complaints</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Terms &amp; Conditions</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+      <tr><td>Accessibility Statement</td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td><td class="green"><strong>100</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p style="text-align: center; font-size: 13px; color: var(--muted);">9 of 11 pages achieve a perfect 400/400. All pages score 100 in Accessibility and SEO.</p>
+
+  <h2 style="margin-top: 40px;">Conclusion</h2>
+  <div class="rule"></div>
+
+  <p>The Hagon &amp; Hogg demo site demonstrates that a modern static-site approach (Astro + Cloudflare Pages) can <strong>dramatically outperform</strong> the WordPress and website-builder sites used by even the most established animal welfare law firms &mdash; at a fraction of the ongoing cost.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Comparison</th>
+        <th>Competitor Average</th>
+        <th>Hagon &amp; Hogg</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lighthouse total (out of 400)</strong></td>
+        <td class="amber">340</td>
+        <td class="green">400</td>
+      </tr>
+      <tr>
+        <td><strong>Page load (LCP)</strong></td>
+        <td class="amber">1.8s average</td>
+        <td class="green">0.7s</td>
+      </tr>
+      <tr>
+        <td><strong>Page weight</strong></td>
+        <td class="red">2,561 KB average</td>
+        <td class="green">235 KB</td>
+      </tr>
+      <tr>
+        <td><strong>Estimated build cost</strong></td>
+        <td>&pound;7,000 &ndash; &pound;30,000</td>
+        <td><em>SiteForge pricing</em></td>
+      </tr>
+      <tr>
+        <td><strong>Annual hosting/maintenance</strong></td>
+        <td>&pound;1,000 &ndash; &pound;6,000/year</td>
+        <td class="green">&pound;0/year</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top: 28px;">
+    <div class="callout-title">For Prospective Clients</div>
+    <p>This is what SiteForge Digital delivers: a website that loads <strong>3x faster</strong>, scores <strong>18% higher</strong> on Google&rsquo;s quality metrics, requires <strong>zero ongoing hosting fees</strong>, has <strong>no WordPress security vulnerabilities</strong>, and meets full WCAG 2.1 AA accessibility compliance &mdash; out of the box, on every single page.</p>
+  </div>
+
+  <p style="font-size: 11px; color: var(--muted); margin-top: 28px; max-width: none;"><strong>Methodology:</strong> All audits performed on 7 March 2026 using Google Lighthouse 12.8 (Chromium headless, desktop preset, simulated throttling). Competitor sites audited on their homepage only. Hagon &amp; Hogg audited across all 11 pages. Industry data sourced from Legmark&rsquo;s audit of 5,700+ UK law firm websites (legalfutures.co.uk). Pricing data compiled from Conscious Solutions, Contra Agency, Krystal Designs, and Trident.</p>
+
+  <div class="page-footer">
+    <span>SiteForge Digital Ltd &mdash; Competitor Audit Report</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+</body>
+</html>

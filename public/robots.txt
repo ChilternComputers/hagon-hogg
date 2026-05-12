@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hagon-hogg.pages.dev/sitemap-index.xml

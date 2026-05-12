@@ -1,0 +1,42 @@
+---
+import { ArrowRight } from '@lucide/astro';
+---
+
+<section style="padding: 80px 32px; background: var(--color-parchment);" aria-label="About the firm">
+  <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px;" class="about-grid">
+    <div data-reveal-left>
+      <span class="eyebrow" style="display: block; margin-bottom: 16px;">Who We Are</span>
+      <h2 class="font-heading" style="margin: 0 0 12px;">Born from a passion for animal justice</h2>
+      <div class="copper-rule" style="margin-bottom: 24px;"></div>
+      <p class="font-body" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 20px;">
+        Before the courtroom, Marcia Hagon led security operations for Royal visits and the 2012 Olympics. But it was grassroots animal welfare campaigning that drew her to the law. Called to the Bar in 2018, she founded Hagon &amp; Hogg to fill a gap in the market: specialist, fearless legal representation for animal owners and welfare organisations.
+      </p>
+      <p class="font-body" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 28px;">
+        Today, our team of six specialists defends dog owners, challenges destruction orders, and fights animal cruelty cases across England and Wales.
+      </p>
+      <a href="/about/" class="font-body" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-forest);">
+        Read our story <ArrowRight size={14} style="color: var(--color-copper);" />
+      </a>
+    </div>
+
+    <div data-reveal-right>
+      <blockquote style="margin: 0; padding: 32px; background: var(--color-white); border-left: 3px solid var(--color-copper);">
+        <p class="font-body" style="font-size: 1.05rem; font-style: italic; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 16px;">
+          "Marcia Hagon is dedicated and hard-working. Clients are in very safe hands."
+        </p>
+        <footer class="font-body" style="font-size: 0.78rem; font-weight: 600; color: var(--color-muted); letter-spacing: 0.06em; text-transform: uppercase;">
+          — 4BB Chambers
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1.2fr 1fr !important;
+      align-items: center;
+    }
+  }
+</style>

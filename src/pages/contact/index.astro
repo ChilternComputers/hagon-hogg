@@ -1,0 +1,126 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import Input from '@/components/ui/Input.astro';
+import { config } from '@/config';
+import { getWebPageSchema } from '@/lib/schemas';
+import { Phone, Mail, MapPin, Clock } from '@lucide/astro';
+---
+
+<Layout
+  title="Contact Us | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Contact Hagon & Hogg for expert animal welfare legal advice. Call 020 7092 1900 or complete our form for a free case assessment. 44 Southampton Buildings, Chancery Lane, London WC2A 1AP."
+  schema={getWebPageSchema({ title: 'Contact Us', description: 'Contact Hagon & Hogg, specialist animal welfare lawyers in London', url: 'https://hagon-hogg.pages.dev/contact/' })}
+>
+  <PageHero
+    title="Contact Us"
+    subtitle="We are here to help. Get in touch for a free case assessment."
+    eyebrow="Get in Touch"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px;" class="contact-grid">
+      <!-- Form -->
+      <div data-reveal>
+        <h2 class="font-heading" style="font-size: 1.5rem; margin: 0 0 8px;">Send us a message</h2>
+        <div class="copper-rule" style="margin-bottom: 24px;"></div>
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: grid; grid-template-columns: 1fr; gap: 20px;" class="form-row">
+            <Input type="text" name="name" label="Full name" required placeholder="Your full name" />
+            <Input type="email" name="email" label="Email address" required placeholder="your@email.com" />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 20px;" class="form-row">
+            <Input type="tel" name="phone" label="Phone number" placeholder="Your phone number" />
+            <Input type="select" name="department" label="Area of enquiry" options={['Dangerous Dogs Act Defence', 'XL Bully & Banned Breeds', 'Destruction Order Appeal', 'Animal Cruelty Defence', 'Livestock Worrying', 'Animal Seizure & Kennelling', 'Regulatory & Licensing', 'Protest Law', 'Other']} />
+          </div>
+          <Input type="textarea" name="message" label="Your message" required placeholder="Please describe your enquiry" />
+          <button type="submit" class="btn-primary" style="padding: 14px 32px; align-self: flex-start;" id="contact-submit">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Details sidebar -->
+      <div data-reveal>
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); padding: 32px;">
+          <h3 class="font-heading" style="font-size: 1.2rem; margin: 0 0 20px;">Our Details</h3>
+
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; gap: 12px;">
+              <MapPin size={18} style="color: var(--color-copper); flex-shrink: 0; margin-top: 2px;" />
+              <div>
+                <span class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 4px;">Address</span>
+                <span class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal); line-height: 1.6;">{config.address.full}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+              <Phone size={18} style="color: var(--color-copper); flex-shrink: 0; margin-top: 2px;" />
+              <div>
+                <span class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 4px;">Phone</span>
+                <a href={`tel:${config.phone.replace(/\s/g, '')}`} class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal);">{config.phone}</a>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+              <Mail size={18} style="color: var(--color-copper); flex-shrink: 0; margin-top: 2px;" />
+              <div>
+                <span class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 4px;">Email</span>
+                <a href={`mailto:${config.email}`} class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal);">{config.email}</a>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+              <Clock size={18} style="color: var(--color-copper); flex-shrink: 0; margin-top: 2px;" />
+              <div>
+                <span class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 4px;">Opening Hours</span>
+                <span class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal); display: block;">{config.hours.weekday}</span>
+                <span class="font-body" style="font-size: 0.85rem; color: var(--color-muted); display: block;">{config.hours.weekend}</span>
+                <span class="font-body" style="font-size: 0.82rem; color: var(--color-muted); display: block; margin-top: 4px; font-style: italic;">{config.hours.note}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transport -->
+          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-border);">
+            <span class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 10px;">Getting Here</span>
+            <p class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7; margin: 0 0 8px; max-width: none;">
+              <strong>Tube:</strong> Chancery Lane (Central line) — 2 minute walk
+            </p>
+            <p class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7; margin: 0 0 8px; max-width: none;">
+              <strong>Tube:</strong> Holborn (Central & Piccadilly lines) — 7 minute walk
+            </p>
+            <p class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7; margin: 0; max-width: none;">
+              <strong>Bus:</strong> Routes 1, 59, 68, 168, 171 stop nearby on Kingsway
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1.3fr 1fr !important;
+    }
+    .form-row {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('contact-submit');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitBtn) {
+      submitBtn.textContent = 'Message sent — we\'ll be in touch';
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.style.opacity = '0.7';
+    }
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+}
+
+const { title, subtitle, eyebrow } = Astro.props;
+---
+
+<section
+  style="background: var(--color-forest); padding: 100px 32px 56px; text-align: center;"
+  aria-label={title}
+>
+  <div style="max-width: 720px; margin: 0 auto;">
+    {eyebrow && (
+      <span class="eyebrow" style="display: block; margin-bottom: 20px; color: var(--color-copper-light);">{eyebrow}</span>
+    )}
+    <h1 class="font-heading" style="color: var(--color-white); margin: 0 0 20px;">{title}</h1>
+    <div class="copper-rule" style="margin: 0 auto 24px;"></div>
+    {subtitle && (
+      <p class="font-body" style="font-size: 1.05rem; color: #A8B5B0; max-width: 540px; margin: 0 auto; line-height: 1.75;">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</section>

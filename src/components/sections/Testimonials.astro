@@ -1,0 +1,61 @@
+---
+import { testimonials } from '@/data/testimonials';
+import { ArrowRight } from '@lucide/astro';
+
+const featured = testimonials[0];
+const secondary = testimonials.slice(1, 3);
+---
+
+<section style="padding: 80px 32px; background: var(--color-stone);" aria-label="Client testimonials">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <span class="eyebrow" style="display: block; margin-bottom: 16px; text-align: center;">Client Voices</span>
+    <h2 class="font-heading" style="margin: 0 0 12px; text-align: center;">What our clients say</h2>
+    <div class="copper-rule" style="margin: 0 auto 48px;"></div>
+
+    <!-- Featured testimonial -->
+    <blockquote data-reveal style="margin: 0 0 40px; padding: 40px; background: var(--color-white); border-left: 3px solid var(--color-copper);">
+      <div style="display: flex; gap: 3px; margin-bottom: 16px;" role="img" aria-label={`${featured.rating} out of 5 stars`}>
+        {Array.from({ length: featured.rating }).map(() => (
+          <span style="font-size: 1rem; color: var(--color-copper);" aria-hidden="true">&#9733;</span>
+        ))}
+      </div>
+      <p class="font-body" style="font-size: 1.15rem; font-style: italic; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 20px;">
+        &ldquo;{featured.quote}&rdquo;
+      </p>
+      <footer style="display: flex; gap: 12px; align-items: center;">
+        <span class="font-body" style="font-size: 0.85rem; font-weight: 600; color: var(--color-forest);">{featured.author}</span>
+        <span style="width: 4px; height: 4px; background: var(--color-copper); border-radius: 50;"></span>
+        <span class="font-body" style="font-size: 0.8rem; color: var(--color-muted);">{featured.matterType}</span>
+      </footer>
+    </blockquote>
+
+    <!-- Secondary testimonials -->
+    <div style="display: grid; grid-template-columns: 1fr; gap: 24px;" class="testimonials-secondary" data-stagger-parent>
+      {secondary.map((t) => (
+        <blockquote data-stagger-child style="margin: 0; padding: 28px; background: var(--color-white); border-left: 3px solid var(--color-copper);">
+          <p class="font-body" style="font-size: 0.92rem; font-style: italic; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 16px;">
+            &ldquo;{t.quote}&rdquo;
+          </p>
+          <footer>
+            <span class="font-body" style="font-size: 0.82rem; font-weight: 600; color: var(--color-forest);">{t.author}</span>
+            <span class="font-body" style="font-size: 0.78rem; color: var(--color-muted); display: block;">{t.matterType}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="/testimonials/" class="font-body" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-forest);">
+        Read all testimonials <ArrowRight size={14} style="color: var(--color-copper);" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .testimonials-secondary {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

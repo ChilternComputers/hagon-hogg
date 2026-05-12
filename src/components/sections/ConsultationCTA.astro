@@ -1,0 +1,56 @@
+---
+import Input from '@/components/ui/Input.astro';
+import { config } from '@/config';
+---
+
+<section style="padding: 80px 32px; background: var(--color-forest);" aria-label="Book a consultation">
+  <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px;" class="cta-grid">
+    <!-- Left -->
+    <div data-reveal-left>
+      <span class="eyebrow" style="display: block; margin-bottom: 16px; color: var(--color-copper-light);">Get in Touch</span>
+      <h2 class="font-heading" style="color: var(--color-white); margin: 0 0 12px;">Ready to speak with a specialist?</h2>
+      <div class="copper-rule" style="margin-bottom: 24px;"></div>
+      <p class="font-body" style="font-size: 0.95rem; color: #A8B5B0; line-height: 1.8; margin: 0 0 28px;">
+        Request a callback and one of our team will be in touch within one working day. Alternatively, call us directly.
+      </p>
+      <a href={`tel:${config.phone.replace(/\s/g, '')}`} class="font-body" style="display: inline-flex; align-items: center; gap: 8px; font-size: 1.1rem; font-weight: 600; color: var(--color-copper-light);">
+        {config.phone}
+      </a>
+    </div>
+
+    <!-- Right: Form -->
+    <div data-reveal-right>
+      <form id="consultation-form" style="display: flex; flex-direction: column; gap: 20px;">
+        <Input type="text" name="name" label="Full name" required variant="dark" placeholder="Your full name" />
+        <Input type="tel" name="phone" label="Phone number" required variant="dark" placeholder="Your phone number" />
+        <Input type="textarea" name="message" label="How can we help?" variant="dark" placeholder="Brief description of your enquiry" />
+        <button type="submit" class="btn-primary" style="padding: 14px 32px; align-self: flex-start; margin-top: 8px;" id="cta-submit">
+          Request a Callback
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .cta-grid {
+      grid-template-columns: 1fr 1.1fr !important;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('consultation-form');
+  const submitBtn = document.getElementById('cta-submit');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitBtn) {
+      submitBtn.textContent = 'Thank you — we\'ll call you shortly';
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.style.opacity = '0.7';
+    }
+  });
+</script>

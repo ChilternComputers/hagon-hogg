@@ -1,0 +1,110 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { getWebPageSchema } from '@/lib/schemas';
+
+const milestones = [
+  { year: '2018', event: 'Marcia Hagon called to the Bar; begins practising in animal welfare and criminal defence' },
+  { year: '2019', event: 'Joins A-Law (Animal Law association) and establishes grassroots animal welfare advocacy' },
+  { year: '2020', event: 'First successful destruction order appeal — "Rex" the Staffie returned home' },
+  { year: '2021', event: 'Animal Welfare (Sentencing) Act increases maximum sentences to 5 years' },
+  { year: '2022', event: 'David Hogg joins as partner, expanding criminal defence and regulatory capacity' },
+  { year: '2023', event: 'XL Bully ban announced — firm becomes go-to for banned breed cases' },
+  { year: '2024', event: 'Successfully defends "Shadow" the XL Bully — contingent destruction order secured' },
+  { year: '2025', event: 'Team grows to six specialists; Dogs (Protection of Livestock) Amendment Act' },
+];
+
+const values = [
+  { title: 'Compassion', description: 'Every animal deserves an advocate. We understand the bond between you and your pet, and we fight to protect it with the same urgency as if it were our own.' },
+  { title: 'Tenacity', description: 'We fight destruction orders with everything we have. When a dog\'s life is at stake, we act fast, prepare meticulously, and never give up.' },
+  { title: 'Expertise', description: 'Deep knowledge of the Dangerous Dogs Act 1991, Animal Welfare Act 2006, and emerging animal law. We are specialists, not generalists who dabble in animal cases.' },
+  { title: 'Accessibility', description: 'Legal aid where available, flexible payment plans, and free initial consultations. Quality animal welfare defence should not depend on your ability to pay.' },
+];
+---
+
+<Layout
+  title="About Us | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Learn about Hagon & Hogg, London's specialist animal welfare law firm. Founded by Marcia Hagon in 2018, we defend dog owners, challenge destruction orders, and fight animal cruelty cases across England and Wales."
+  schema={getWebPageSchema({ title: 'About Us', description: 'History and values of Hagon & Hogg, specialist animal welfare lawyers', url: 'https://hagon-hogg.pages.dev/about/' })}
+>
+  <PageHero
+    title="About Us"
+    subtitle="From grassroots campaigning to the courtroom — specialist animal welfare law since 2018."
+    eyebrow="Our Story"
+  />
+
+  <!-- Founding story -->
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div data-reveal>
+        <h2 class="font-heading" style="margin: 0 0 12px;">Born from a passion for animal justice</h2>
+        <div class="copper-rule" style="margin-bottom: 24px;"></div>
+        <p class="font-body" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 20px; max-width: none;">
+          Before the courtroom, Marcia Hagon led security operations for some of the UK's highest-profile events — including Royal visits and the 2012 Olympic Games. But it was her grassroots animal welfare campaigning that drew her to the law, and a determination to fill a gap she saw first-hand: the lack of specialist, fearless legal representation for animal owners.
+        </p>
+        <p class="font-body" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 20px; max-width: none;">
+          Called to the Bar in 2018 after graduating with a First in Law from Anglia Ruskin University and completing an LLM in Criminal Law at Sussex, Marcia founded Hagon & Hogg with a singular mission: to be the firm that dog owners, rescue organisations, and animal welfare campaigners turn to when they need someone who truly understands their world.
+        </p>
+        <p class="font-body" style="font-size: 0.95rem; color: var(--color-charcoal); line-height: 1.8; margin: 0; max-width: none;">
+          Today, our team of six specialists handles everything from Dangerous Dogs Act defence and XL Bully exemptions to RSPCA prosecution defence and protest law. Every case matters — because every animal deserves an advocate.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section style="padding: 64px 32px; background: var(--color-white);">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow" style="display: block; margin-bottom: 16px;">Our Values</span>
+        <h2 class="font-heading" style="margin: 0 0 12px;">What guides us</h2>
+        <div class="copper-rule" style="margin: 0 auto;"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: 24px;" class="values-grid" data-stagger-parent>
+        {values.map((v) => (
+          <div data-stagger-child style="padding: 28px; background: var(--color-parchment); border: 1px solid var(--color-border);">
+            <h3 class="font-heading" style="font-size: 1.15rem; color: var(--color-forest); margin: 0 0 10px;">{v.title}</h3>
+            <p class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal); line-height: 1.8; margin: 0; max-width: none;">{v.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 700px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow" style="display: block; margin-bottom: 16px;">Our Journey</span>
+        <h2 class="font-heading" style="margin: 0 0 12px;">Key milestones</h2>
+        <div class="copper-rule" style="margin: 0 auto;"></div>
+      </div>
+
+      <div style="position: relative; padding-left: 32px; border-left: 2px solid var(--color-border);" data-stagger-parent>
+        {milestones.map((m) => (
+          <div data-stagger-child style="margin-bottom: 32px; position: relative;">
+            <span style="position: absolute; left: -39px; top: 4px; width: 12px; height: 12px; background: var(--color-copper); border-radius: 50; border: 2px solid var(--color-parchment);"></span>
+            <span class="font-body" style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-bottom: 6px;">
+              {m.year}
+            </span>
+            <p class="font-body" style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.7; margin: 0; max-width: none;">
+              {m.event}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .values-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

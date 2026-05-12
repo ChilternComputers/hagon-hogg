@@ -1,0 +1,52 @@
+---
+import { insights } from '@/data/insights';
+import { ArrowRight } from '@lucide/astro';
+
+const latest = insights.slice(0, 3);
+---
+
+<section style="padding: 80px 32px; background: var(--color-white);" aria-label="Latest insights">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <span class="eyebrow" style="display: block; margin-bottom: 16px;">Insights</span>
+    <h2 class="font-heading" style="margin: 0 0 12px;">Legal knowledge, made clear</h2>
+    <div class="copper-rule" style="margin-bottom: 48px;"></div>
+
+    <div data-stagger-parent>
+      {latest.map((article) => {
+        const formattedDate = new Date(article.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        return (
+          <article data-stagger-child style="display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--color-border);" class="insight-row">
+            <div style="min-width: 100px; flex-shrink: 0;" class="insight-meta">
+              <span class="font-body" style="font-size: 0.72rem; color: var(--color-muted); display: block;">{formattedDate}</span>
+              <span class="font-body" style="font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-copper-text); display: block; margin-top: 4px;">{article.practiceArea}</span>
+              <span class="font-body" style="font-size: 0.68rem; color: var(--color-muted); display: block; margin-top: 2px;">{article.readTime}</span>
+            </div>
+            <div style="flex: 1;">
+              <h3 class="font-heading" style="font-size: 1.1rem; color: var(--color-forest); margin: 0 0 6px; line-height: 1.3;">{article.title}</h3>
+              <p class="font-body insight-excerpt" style="font-size: 0.85rem; color: var(--color-muted); line-height: 1.7; margin: 0; display: none;">
+                {article.excerpt.substring(0, 140)}...
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="/insights/" class="font-body" style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-forest);">
+        View all insights <ArrowRight size={14} style="color: var(--color-copper);" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 768px) {
+    .insight-meta {
+      min-width: 140px !important;
+    }
+    .insight-excerpt {
+      display: block !important;
+    }
+  }
+</style>

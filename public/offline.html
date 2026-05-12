@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline | Hagon & Hogg Solicitors</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #FAF7F2;
+      color: #2C2C2A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 32px;
+      text-align: center;
+    }
+    .container { max-width: 480px; }
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #1A3C34;
+      margin-bottom: 12px;
+    }
+    .rule {
+      width: 48px;
+      height: 2px;
+      background: #B87333;
+      margin: 0 auto 24px;
+    }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #626260;
+      margin-bottom: 16px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 28px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: #1A3C34;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>You're offline</h1>
+    <div class="rule"></div>
+    <p>It looks like you've lost your internet connection. Please check your connection and try again.</p>
+    <p>If you need immediate assistance, call us on <strong>020 7946 0320</strong>.</p>
+    <a href="/" onclick="window.location.reload(); return false;">Try again</a>
+  </div>
+</body>
+</html>

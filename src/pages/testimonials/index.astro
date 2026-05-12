@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import TestimonialCard from '@/components/ui/TestimonialCard.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { testimonials } from '@/data/testimonials';
+import { getWebPageSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Client Testimonials | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Read what our clients say about Hagon & Hogg. Genuine testimonials from dog owners, animal rescue organisations, and welfare campaigners we have represented in dangerous dog and animal welfare cases."
+  schema={getWebPageSchema({ title: 'Client Testimonials', description: 'Client reviews of Hagon & Hogg animal welfare lawyers', url: 'https://hagon-hogg.pages.dev/testimonials/' })}
+>
+  <PageHero
+    title="Client Testimonials"
+    subtitle="Genuine feedback from dog owners, rescue organisations, and campaigners who trusted us with their cases."
+    eyebrow="Client Voices"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 1000px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 24px;" class="testimonials-grid" data-stagger-parent>
+        {testimonials.map((t) => (
+          <div data-stagger-child>
+            <TestimonialCard
+              quote={t.quote}
+              author={t.author}
+              matterType={t.matterType}
+              rating={t.rating}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

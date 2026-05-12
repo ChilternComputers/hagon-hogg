@@ -1,0 +1,47 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  image: string;
+  href: string;
+}
+
+const { name, description, image, href } = Astro.props;
+---
+
+<a
+  href={href}
+  style="display: block; background: var(--color-white); border: 1px solid var(--color-border); overflow: hidden; transition: box-shadow 0.3s ease, transform 0.3s ease; text-decoration: none;"
+  class="practice-card"
+>
+  <div style="height: 200px; overflow: hidden;">
+    <img
+      src={image}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+      class="practice-card-img"
+    />
+  </div>
+  <div style="padding: 24px;">
+    <h3 class="font-heading" style="font-size: 1.2rem; color: var(--color-forest); margin: 0 0 8px;">{name}</h3>
+    <p class="font-body" style="font-size: 0.88rem; color: var(--color-muted); line-height: 1.7; margin: 0 0 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+      {description}
+    </p>
+    <span class="font-body" style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-copper-text); display: inline-flex; align-items: center; gap: 6px;">
+      Learn more &rarr;
+    </span>
+  </div>
+</a>
+
+<style>
+  .practice-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+
+  .practice-card:hover .practice-card-img {
+    transform: scale(1.05);
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  quote: string;
+  author: string;
+  matterType: string;
+  rating: number;
+}
+
+const { quote, author, matterType, rating } = Astro.props;
+const stars = Array.from({ length: 5 }, (_, i) => i < rating);
+---
+
+<article style="background: var(--color-white); border: 1px solid var(--color-border); padding: 32px; display: flex; flex-direction: column;">
+  <!-- Stars -->
+  <div style="display: flex; gap: 3px; margin-bottom: 16px;" role="img" aria-label={`${rating} out of 5 stars`}>
+    {stars.map((filled) => (
+      <span style={`font-size: 0.9rem; color: ${filled ? 'var(--color-copper)' : 'var(--color-border)'};`} aria-hidden="true">&#9733;</span>
+    ))}
+  </div>
+
+  <!-- Quote -->
+  <blockquote style="margin: 0 0 20px; flex: 1;">
+    <p class="font-body" style="font-size: 0.92rem; line-height: 1.8; color: var(--color-charcoal); margin: 0; font-style: italic;">
+      &ldquo;{quote}&rdquo;
+    </p>
+  </blockquote>
+
+  <!-- Attribution -->
+  <div style="border-top: 1px solid var(--color-border); padding-top: 16px;">
+    <span class="font-body" style="font-size: 0.82rem; font-weight: 600; color: var(--color-forest); display: block;">{author}</span>
+    <span class="font-body" style="font-size: 0.75rem; color: var(--color-muted);">{matterType}</span>
+  </div>
+</article>

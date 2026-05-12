@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import ArticleCard from '@/components/ui/ArticleCard.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { insights } from '@/data/insights';
+import { getWebPageSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Animal Law Insights | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Practical animal welfare legal guides from Hagon & Hogg. Expert articles on the Dangerous Dogs Act, XL Bully ban, destruction orders, RSPCA prosecution defence, and livestock worrying law."
+  schema={getWebPageSchema({ title: 'Animal Law Insights', description: 'Animal welfare legal articles and guides from Hagon & Hogg', url: 'https://hagon-hogg.pages.dev/insights/' })}
+>
+  <PageHero
+    title="Insights"
+    subtitle="Practical animal welfare legal knowledge to help you understand your rights and protect your pets."
+    eyebrow="Legal Knowledge"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 1000px; margin: 0 auto;">
+      <h2 class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">All Articles</h2>
+
+      <div style="display: grid; grid-template-columns: 1fr; gap: 24px;" class="insights-grid" data-stagger-parent>
+        {insights.map((article) => (
+          <div data-stagger-child>
+            <ArticleCard
+              title={article.title}
+              excerpt={article.excerpt}
+              practiceArea={article.practiceArea}
+              date={article.date}
+              readTime={article.readTime}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .insights-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .insights-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+</style>

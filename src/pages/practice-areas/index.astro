@@ -1,0 +1,71 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import PracticeAreaCard from '@/components/ui/PracticeAreaCard.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { practiceAreas } from '@/data/practice-areas';
+import { getWebPageSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Practice Areas | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Our specialist animal welfare practice areas: Dangerous Dogs Act defence, XL Bully cases, destruction order appeals, animal cruelty defence, livestock worrying, seizure disputes, regulatory licensing, and protest law."
+  schema={getWebPageSchema({ title: 'Practice Areas', description: 'Animal welfare legal services at Hagon & Hogg', url: 'https://hagon-hogg.pages.dev/practice-areas/' })}
+>
+  <PageHero
+    title="Practice Areas"
+    subtitle="Specialist animal welfare legal services across eight areas of expertise."
+    eyebrow="Our Expertise"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 24px;" class="areas-grid" data-stagger-parent>
+        {practiceAreas.map((area, i) => (
+          <div data-stagger-child>
+            <div style="background: var(--color-white); border: 1px solid var(--color-border); overflow: hidden; display: grid; grid-template-columns: 1fr; gap: 0;" class="area-detail-card">
+              <div style="height: 220px; overflow: hidden;" class="area-detail-img">
+                <img
+                  src={area.image}
+                  alt={area.name}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  style="width: 100%; height: 100%; object-fit: cover;"
+                />
+              </div>
+              <div style="padding: 32px;">
+                <h2 class="font-heading" style="font-size: 1.5rem; color: var(--color-forest); margin: 0 0 12px;">{area.name}</h2>
+                <div class="copper-rule" style="margin-bottom: 16px;"></div>
+                <p class="font-body" style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.8; margin: 0 0 20px; max-width: none;">
+                  {area.description}
+                </p>
+                <h3 class="font-body" style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-copper-text); margin: 0 0 12px;">Key Services</h3>
+                <ul style="margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr; gap: 6px;" class="key-points">
+                  {area.keyPoints.map((point) => (
+                    <li class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.6;">{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</Layout>
+
+<style>
+  @media (min-width: 768px) {
+    .area-detail-card {
+      grid-template-columns: 280px 1fr !important;
+    }
+    .area-detail-img {
+      height: auto !important;
+    }
+    .key-points {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import BragBar from '@/components/sections/BragBar.astro';
+import PracticeAreasPreview from '@/components/sections/PracticeAreasPreview.astro';
+import AboutTeaser from '@/components/sections/AboutTeaser.astro';
+import StatsStrip from '@/components/sections/StatsStrip.astro';
+import Testimonials from '@/components/sections/Testimonials.astro';
+import TeamPreview from '@/components/sections/TeamPreview.astro';
+import InsightsPreview from '@/components/sections/InsightsPreview.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { getLegalServiceSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Hagon & Hogg | Animal Welfare & Dangerous Dog Lawyers — London"
+  description="Hagon & Hogg is London's specialist animal welfare law firm. Expert defence under the Dangerous Dogs Act, destruction order appeals, XL Bully cases, and Animal Welfare Act prosecution defence. Free case assessment."
+  schema={getLegalServiceSchema()}
+>
+  <Hero />
+  <BragBar />
+  <PracticeAreasPreview />
+  <AboutTeaser />
+  <StatsStrip />
+  <Testimonials />
+  <TeamPreview />
+  <InsightsPreview />
+  <ConsultationCTA />
+</Layout>

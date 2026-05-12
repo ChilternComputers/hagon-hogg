@@ -1,0 +1,118 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { config } from '@/config';
+import { getWebPageSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Privacy & Complaints | Hagon & Hogg Solicitors"
+  description="Read our privacy policy and complaints procedure. Hagon & Hogg Solicitors is committed to protecting your personal data in compliance with GDPR and SRA regulations."
+  schema={getWebPageSchema({ title: 'Privacy & Complaints', description: 'Privacy policy and complaints procedure', url: 'https://hagon-hogg.pages.dev/privacy/' })}
+>
+  <PageHero
+    title="Privacy & Complaints"
+    subtitle="How we protect your personal data and how to raise a concern."
+    eyebrow="Your Rights"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 800px; margin: 0 auto;">
+
+      <!-- Privacy Policy -->
+      <div data-reveal style="margin-bottom: 48px;">
+        <h2 class="font-heading" style="font-size: 1.5rem; margin: 0 0 12px;">Privacy Policy</h2>
+        <div class="copper-rule" style="margin-bottom: 20px;"></div>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">1. Who we are</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 16px; max-width: none;">
+          {config.legalName} ("we", "us", "our") is the data controller for personal information collected through this website and in the course of providing legal services. Our registered office is {config.address.full}. We are authorised and regulated by the Solicitors Regulation Authority (SRA No. {config.sraNumber}).
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">2. Information we collect</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 12px; max-width: none;">We may collect the following personal information:</p>
+        <ul style="margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Name, address, email address, telephone number</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Information provided when you complete a contact form or request a callback</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Information necessary for the provision of legal services, including sensitive personal data where relevant to your case</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Technical information such as IP address and browser type (collected automatically via essential cookies)</li>
+        </ul>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">3. How we use your information</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 12px; max-width: none;">We use your personal information for the following purposes:</p>
+        <ul style="margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">To provide legal services and act on your instructions</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">To respond to enquiries submitted through our website</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">To comply with our regulatory obligations as solicitors</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">To prevent fraud and money laundering</li>
+        </ul>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">4. Legal basis for processing</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 16px; max-width: none;">
+          We process your personal data on the basis of: (a) your consent, (b) the performance of a contract with you, (c) our legitimate business interests, and (d) compliance with legal and regulatory obligations. Where we process special category data, we do so on the basis of it being necessary for the establishment, exercise or defence of legal claims.
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">5. Data retention</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 16px; max-width: none;">
+          We retain client files for a minimum of six years after the conclusion of a matter, or longer where required by law or our professional obligations. Contact form submissions are retained for twelve months. You may request deletion of your data at any time, subject to our regulatory obligations.
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">6. Your rights</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 12px; max-width: none;">Under the UK GDPR, you have the right to:</p>
+        <ul style="margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Access the personal data we hold about you</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Request correction of inaccurate data</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Request erasure of your data (subject to our legal obligations)</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Object to or restrict processing</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">Lodge a complaint with the Information Commissioner's Office (ICO)</li>
+        </ul>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">7. Cookies</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 16px; max-width: none;">
+          This website uses only essential cookies required for the site to function correctly. We do not use tracking, analytics, or advertising cookies. A cookie consent banner is presented on your first visit.
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">8. Contact</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0; max-width: none;">
+          To exercise your rights or raise a data protection concern, contact us at <a href="mailto:{config.email}" style="color: var(--color-copper-text); text-decoration: underline;">{config.email}</a> or write to us at {config.address.full}.
+        </p>
+      </div>
+
+      <!-- Complaints Procedure -->
+      <div data-reveal style="margin-bottom: 48px;">
+        <h2 class="font-heading" style="font-size: 1.5rem; margin: 0 0 12px;">Complaints Procedure</h2>
+        <div class="copper-rule" style="margin-bottom: 20px;"></div>
+
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 16px; max-width: none;">
+          We are committed to providing a high-quality legal service. If something goes wrong, we want to know about it so we can put it right and improve our service.
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">How to complain</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 12px; max-width: none;">
+          In the first instance, please raise your concern with the solicitor handling your matter. If you are not satisfied with their response, please contact our Practice Manager, Eleanor Graves, in writing at {config.address.full} or by email at {config.email}.
+        </p>
+
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 24px 0 10px;">What happens next</h3>
+        <ul style="margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">We will acknowledge your complaint within two working days</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">We will investigate the matter and provide a detailed response within 14 working days</li>
+          <li class="font-body" style="font-size: 0.9rem; line-height: 1.6;">If you remain dissatisfied, a senior partner will review the complaint within a further 14 days</li>
+        </ul>
+      </div>
+
+      <!-- Legal Ombudsman -->
+      <div data-reveal style="background: var(--color-white); border: 1px solid var(--color-border); padding: 28px; border-left: 3px solid var(--color-copper);">
+        <h3 class="font-heading" style="font-size: 1.1rem; margin: 0 0 12px;">Legal Ombudsman</h3>
+        <p class="font-body" style="font-size: 0.9rem; line-height: 1.8; margin: 0 0 12px; max-width: none;">
+          If we are unable to resolve your complaint to your satisfaction, you may refer the matter to the Legal Ombudsman. You must do so within six months of our final response and within one year of the act or omission giving rise to the complaint.
+        </p>
+        <ul style="margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px;">
+          <li class="font-body" style="font-size: 0.88rem;"><strong>Website:</strong> <a href="https://www.legalombudsman.org.uk" target="_blank" rel="noopener noreferrer" style="color: var(--color-copper-text); text-decoration: underline;">www.legalombudsman.org.uk</a></li>
+          <li class="font-body" style="font-size: 0.88rem;"><strong>Telephone:</strong> 0300 555 0333</li>
+          <li class="font-body" style="font-size: 0.88rem;"><strong>Email:</strong> enquiries@legalombudsman.org.uk</li>
+          <li class="font-body" style="font-size: 0.88rem;"><strong>Post:</strong> Legal Ombudsman, PO Box 6167, Slough SL1 0EH</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

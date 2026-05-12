@@ -1,0 +1,59 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import FeeTable from '@/components/ui/FeeTable.astro';
+import ConsultationCTA from '@/components/sections/ConsultationCTA.astro';
+import { fees } from '@/data/fees';
+import { getWebPageSchema } from '@/lib/schemas';
+---
+
+<Layout
+  title="Fees & Transparency | Hagon & Hogg — Animal Welfare Lawyers"
+  description="Transparent pricing for animal welfare legal services at Hagon & Hogg. View our SRA-compliant fee information for Dangerous Dogs Act defence, destruction order appeals, and Animal Welfare Act cases."
+  schema={getWebPageSchema({ title: 'Fees & Transparency', description: 'Animal welfare legal fees and transparent pricing at Hagon & Hogg', url: 'https://hagon-hogg.pages.dev/fees/' })}
+>
+  <PageHero
+    title="Fees & Transparency"
+    subtitle="We believe in clear, upfront pricing. Below you will find our standard fee ranges for common services."
+    eyebrow="Transparent Pricing"
+  />
+
+  <section style="padding: 64px 32px; background: var(--color-parchment);">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <!-- SRA note -->
+      <div data-reveal style="background: var(--color-white); border: 1px solid var(--color-border); padding: 24px 28px; margin-bottom: 40px; border-left: 3px solid var(--color-copper);">
+        <p class="font-body" style="font-size: 0.88rem; color: var(--color-charcoal); line-height: 1.8; margin: 0; max-width: none;">
+          <strong>SRA Transparency Rules:</strong> In accordance with the Solicitors Regulation Authority's price transparency requirements, we publish our fees for commonly used legal services. All fees are exclusive of VAT (charged at 20%) unless otherwise stated. Disbursements are costs payable to third parties and are in addition to our legal fees.
+        </p>
+      </div>
+
+      <!-- Fee tables -->
+      {fees.map((category) => (
+        <div data-reveal>
+          <FeeTable
+            service={category.service}
+            description={category.description}
+            feeRange={category.feeRange}
+            disbursements={category.disbursements}
+            stages={category.stages}
+            timescale={category.timescale}
+            handler={category.handler}
+          />
+        </div>
+      ))}
+
+      <!-- Caveats -->
+      <div data-reveal style="background: var(--color-stone); padding: 24px 28px; margin-top: 16px;">
+        <h2 class="font-body" style="font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-forest); margin: 0 0 12px;">Important Notes</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+          <li class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7;">All fees quoted are estimates based on straightforward matters. Complex or contested matters may incur additional costs, which we will discuss with you in advance.</li>
+          <li class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7;">We will always provide a written costs estimate before commencing work and will notify you promptly of any changes.</li>
+          <li class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7;">For services not listed above, please contact us for a bespoke quotation following an initial consultation.</li>
+          <li class="font-body" style="font-size: 0.85rem; color: var(--color-charcoal); line-height: 1.7;">We accept payment by bank transfer, debit card, and cheque. Payment terms are set out in our engagement letter.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ConsultationCTA />
+</Layout>

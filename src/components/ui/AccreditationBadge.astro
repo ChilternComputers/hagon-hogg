@@ -1,0 +1,14 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<span style="display: inline-flex; align-items: center; gap: 7px;">
+  <span style="width: 5px; height: 5px; background: var(--color-copper); border-radius: 50%; flex-shrink: 0;"></span>
+  <span class="font-body" style="font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);">
+    {name}
+  </span>
+</span>
